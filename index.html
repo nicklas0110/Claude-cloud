@@ -14,7 +14,7 @@
    LAYOUT: one centred card; number gate first, then the checklist; FX overlay on top of everything. */
 :root{color-scheme:dark;--bg:#0b0f5c;--bg2:#2a0a7a;--card:#fbfaff;--ink:#17172b;--rust:#8a3f16;--hot:#ff3da6;--lime:#c6ff3d;--gold:#ffc22e;--sky:#3dd6ff}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%;overflow-x:clip}
 body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 60%,#050630);color:#fff;font:16px/1.5 "Zilla Slab",Georgia,serif;overflow-x:clip;min-height:100vh}
 #beams{position:fixed;inset:-20%;pointer-events:none;mix-blend-mode:screen;opacity:.55;background:
  conic-gradient(from 0deg at 20% 0%,transparent 0 40deg,rgba(61,214,255,.35) 45deg,transparent 52deg 120deg,rgba(255,61,166,.3) 126deg,transparent 133deg),
@@ -24,7 +24,7 @@ body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg)
 #snow,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #fx{z-index:40}
 #over{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
-main{position:relative;z-index:2;display:grid;place-items:center;min-height:100vh;padding:24px 16px 48px}
+main{position:relative;z-index:2;overflow-x:clip;display:grid;place-items:center;min-height:100vh;padding:24px 16px 48px}
 .shake{animation:shake .5s cubic-bezier(.36,.07,.19,.97)}
 @keyframes shake{10%,90%{transform:translate(-3px,2px) rotate(-1deg)}20%,80%{transform:translate(6px,-4px) rotate(2deg)}30%,50%,70%{transform:translate(-10px,6px) rotate(-3deg)}40%,60%{transform:translate(10px,-6px) rotate(3deg)}}
 .party{animation:party .25s steps(2) infinite}
@@ -65,6 +65,10 @@ li.pop button{animation:pop .7s cubic-bezier(.2,2.4,.4,1)}
 .nr{all:unset;cursor:pointer;border:2px solid var(--ink);padding:6px 18px;font:700 26px/1.1 "Zilla Slab",serif;color:var(--ink);white-space:nowrap}
 .nr:focus-visible,.ghost:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 .ghost{all:unset;cursor:pointer;font:600 14px "Zilla Slab",serif;color:#6a6890;padding:10px 6px;text-decoration:underline}
+.tilt{transform-origin:50% 0;touch-action:pan-y}
+.mute.motion{right:auto;left:12px}.mute.on{background:var(--lime);color:#17172b;border-color:var(--lime)}
+.toast{position:absolute;left:50%;bottom:24px;width:min(360px,90vw);background:#17172b;color:#fff;border:2px solid var(--lime);border-radius:12px;padding:12px 16px;font:600 15px/1.4 "Zilla Slab",serif;text-align:center;animation:toast 4.2s forwards}
+@keyframes toast{0%{transform:translate(-50%,180%)}8%,90%{transform:translate(-50%,0)}100%{transform:translate(-50%,180%)}}
 .mute{position:fixed;top:12px;right:12px;z-index:60;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(0,0,0,.3);color:#fff;font:700 13px "Zilla Slab";cursor:pointer}
 
 /* number gate */
@@ -110,11 +114,12 @@ li.pop button{animation:pop .7s cubic-bezier(.2,2.4,.4,1)}
 <div id="beams"></div>
 <canvas id="snow"></canvas>
 <button class="mute" id="mute" aria-label="Toggle sound">SND</button>
+<button class="mute motion" id="motion" aria-label="Turn on tilt and shake" hidden>TILT</button>
 
 <main id="app">
   <!-- Number gate -->
   <section class="gate" id="gate">
-    <div class="hang">
+    <div class="tilt"><div class="hang">
       <svg class="clip" viewBox="0 0 92 70" aria-hidden="true"><path d="M10 0 Q46 30 82 0" stroke="#dcdcf0" stroke-width="8" fill="none"/><rect x="36" y="18" width="20" height="18" rx="4" fill="#b9bdd6"/><path d="M46 34 v14 a12 12 0 1 0 12 12" stroke="#d7dbef" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
       <div class="card">
         <h1>SLOPE<br>CHALLENGE</h1>
@@ -122,14 +127,14 @@ li.pop button{animation:pop .7s cubic-bezier(.2,2.4,.4,1)}
         <label class="digits" id="digits" for="num"><span class="pre">nr.</span><span id="dshow"></span><span class="caret"></span></label>
         <input id="num" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" aria-label="Your card number">
         <button class="go" id="go" disabled>LET'S GOOO</button>
-        <p class="hint">Tap the box and type. Your ticks are remembered for each number on this device.</p>
+        <p class="hint">Tap the box and type. Your ticks are remembered for each number on this device. Tilt or shake your phone, or fling the card sideways.</p>
       </div>
-    </div>
+    </div></div>
   </section>
 
   <!-- Checklist -->
   <section id="sheet" hidden>
-    <div class="hang" id="hang">
+    <div class="tilt"><div class="hang" id="hang">
       <svg class="clip" viewBox="0 0 92 70" aria-hidden="true"><path d="M10 0 Q46 30 82 0" stroke="#dcdcf0" stroke-width="8" fill="none"/><rect x="36" y="18" width="20" height="18" rx="4" fill="#b9bdd6"/><path d="M46 34 v14 a12 12 0 1 0 12 12" stroke="#d7dbef" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
       <div class="card">
         <h1 id="title">SLOPE<br>CHALLENGE</h1>
@@ -141,7 +146,7 @@ li.pop button{animation:pop .7s cubic-bezier(.2,2.4,.4,1)}
           <button class="ghost" id="reset">Wipe my card</button>
         </div>
       </div>
-    </div>
+    </div></div>
   </section>
 </main>
 
@@ -165,6 +170,7 @@ const NAY=["NEIN!!","NOOO!","WHY?!","TRAITOR!","OH NO!"];
 const MOODS=["Fresh powder","Warming up","Getting slippery","Halfway down the piste","Apres-ski mode","Schlager royalty","One run left!","Almost a legend","LEGEND OF THE SLOPES"];
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.floor(Math.random()*a.length)];
+const tilts=document.getElementsByClassName("tilt");let wind=0,ang=0,vel=0,target=0;
 let num="", done=new Array(8).fill(false), muted=!!store.get("slope:mute");
 
 /* ---------- sound (tiny synth) ---------- */
@@ -190,8 +196,9 @@ function drawP(p){cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=
  else if(p.k=="star"){cx.fillStyle=p.c;cx.beginPath();for(let i=0;i<10;i++){const rr=i%2?p.s*.25:p.s*.6,a=i*Math.PI/5;cx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}cx.fill()}
  else{cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2)}
  cx.restore()}
-(function loop(){cx.clearRect(0,0,innerWidth,innerHeight);P=P.filter(p=>p.life-->0&&p.y<innerHeight+60);for(const p of P){p.vy+=p.k=="note"?-.05:.25;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;drawP(p)}
- sx.clearRect(0,0,innerWidth,innerHeight);sx.fillStyle="rgba(255,255,255,.8)";for(const f of flakes){f.y+=f.s;f.w+=.02;const x=f.x+Math.sin(f.w)*12;if(f.y>innerHeight)f.y=-5;sx.beginPath();sx.arc(x,f.y,f.r,0,7);sx.fill()}
+(function loop(){cx.clearRect(0,0,innerWidth,innerHeight);P=P.filter(p=>p.life-->0&&p.y<innerHeight+60);for(const p of P){p.vy+=p.k=="note"?-.05:.25;p.vx=p.vx*.99+wind*.15;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;drawP(p)}
+ sx.clearRect(0,0,innerWidth,innerHeight);sx.fillStyle="rgba(255,255,255,.8)";for(const f of flakes){f.vx=(f.vx||0)*.96;f.vy=(f.vy||0)*.96;f.y+=f.s+f.vy;f.x+=f.vx+wind*f.r*.4;f.w+=.02;const x=f.x+Math.sin(f.w)*12;if(f.y>innerHeight)f.y=-5;if(f.y<-60)f.y=innerHeight;if(f.x<-30)f.x=innerWidth+20;if(f.x>innerWidth+30)f.x=-20;sx.beginPath();sx.arc(x,f.y,f.r,0,7);sx.fill()}
+ vel+=(target-ang)*.02;vel*=.95;ang=Math.max(-60,Math.min(60,ang+vel));const tf=`rotate(${ang.toFixed(2)}deg)`;for(const t of tilts)t.style.transform=tf;
  requestAnimationFrame(loop)})();
 
 /* ---------- overlay helpers ---------- */
@@ -286,6 +293,34 @@ function open(n){num=n;store.set("slope:last",n);const s=store.get("slope:"+n);d
 $("#nr").onclick=()=>{const g=$("#gate"),s=$("#sheet");anim(s,[{transform:"none"},{transform:"scale(0) rotate(720deg)"}],{duration:600,easing:"ease-in"}).onfinish=()=>{s.hidden=true;g.hidden=false;inp.value="";prev="";dshow.innerHTML="";go.disabled=true;anim(g,[{transform:"scale(0) rotate(-720deg)"},{transform:"none"}],{duration:700,easing:"cubic-bezier(.2,1.4,.4,1)"});inp.focus()};tone(900,0,.4,"sine",.08,100)};
 $("#reset").onclick=()=>{if($("#reset").dataset.armed){delete $("#reset").dataset.armed;$("#reset").textContent="Wipe my card";done.fill(false);save();render();big("AVALANCHE!","#fff");rain(220,"confetti");shake();hangFx("droop");sad()}
  else{$("#reset").dataset.armed=1;$("#reset").textContent="Sure? Tap again";setTimeout(()=>{if($("#reset").dataset.armed){delete $("#reset").dataset.armed;$("#reset").textContent="Wipe my card"}},3000)}};
+
+/* ---------- phone motion (tilt, shake) + finger-fling fallback ---------- */
+const SHK=["WHOA!","EASY TIGER!","STOP SHAKING ME!","I'M DIZZY!","SNOWSTORM!","WHEEE!","CAREFUL!","BLIZZARD!"];
+let lastShake=0,shakes=0,gotMotion=false,listening=false;const mbtn=$("#motion");
+function shakeIt(power){const t=performance.now();if(t-lastShake<1000)return;lastShake=t;shakes++;
+ vel+=(Math.random()<.5?-1:1)*Math.min(power,40)*.6;
+ for(const f of flakes){f.vx=rnd(-1,1)*power*.6;f.vy=-rnd(0,power*.6)}
+ burst(W()/2,H()*.35,Math.min(160,30+power*4),pick(["confetti","star"]),10+Math.min(power,40)*.3);
+ shake();tone(rnd(200,500),0,.3,"sawtooth",.06,rnd(800,1500));
+ if(shakes%6==0){big("SNOW GLOBE MODE!","#3dd6ff");bodyFx("party",2000);rain(120,"star");fanfare()}
+ else big(pick(SHK),pick(["#fff","#c6ff3d","#ff3da6","#3dd6ff"]))}
+function felt(){if(!gotMotion){gotMotion=true;mbtn.classList.add("on")}}
+function onOri(e){if(e.gamma==null)return;felt();target=Math.max(-25,Math.min(25,-e.gamma*.5));wind=e.gamma/25}
+function onMot(e){const a=e.acceleration,g=e.accelerationIncludingGravity;let m;
+ if(a&&a.x!=null){m=Math.hypot(a.x,a.y,a.z);vel+=a.x*.25}else if(g&&g.x!=null)m=Math.abs(Math.hypot(g.x,g.y,g.z)-9.8);else return;
+ felt();if(m>14)shakeIt(m)}
+function listen(){if(listening)return;listening=true;addEventListener("deviceorientation",onOri);addEventListener("devicemotion",onMot)}
+function toast(t){const el=add(`<div class="toast"></div>`,4300);el.textContent=t}
+const needsAsk=typeof DeviceMotionEvent!="undefined"&&typeof DeviceMotionEvent.requestPermission=="function";
+if(matchMedia("(pointer:coarse)").matches&&typeof DeviceMotionEvent!="undefined"){mbtn.hidden=false;listen()}
+mbtn.onclick=async()=>{try{if(needsAsk){if(await DeviceMotionEvent.requestPermission()!="granted")throw 0;
+  if(typeof DeviceOrientationEvent!="undefined"&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission().catch(()=>{})}
+ listen();setTimeout(()=>{if(gotMotion){big("SHAKE ME!","#c6ff3d");vel+=25}else toast("This browser isn't sharing phone motion here. Fling the card sideways with your finger instead!")},1200)}
+ catch(e){toast("Motion wasn't allowed. Fling the card sideways with your finger instead!")}};
+let drag=null;
+addEventListener("pointerdown",e=>{const t=e.target;if(!t.closest||!t.closest(".tilt")||t.closest("button,label,input"))return;drag={x:e.clientX,t:performance.now()}});
+addEventListener("pointermove",e=>{if(!drag)return;const now=performance.now(),dx=e.clientX-drag.x,dt=Math.max(8,now-drag.t);drag.x=e.clientX;drag.t=now;vel+=dx*.12;const sp=Math.abs(dx)/dt*16;if(sp>45)shakeIt(sp*.5)});
+addEventListener("pointerup",()=>drag=null);addEventListener("pointercancel",()=>drag=null);
 
 /* remember the last number */
 const last=store.get("slope:last");
